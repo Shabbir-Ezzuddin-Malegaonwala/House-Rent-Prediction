@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rent Estimator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Rent Estimator</h1>
+      <p>Estimate monthly rent for a home in six Indian cities.</p>
+    </header>
+
+    <div class="layout">
+      <form method="post">
+        <div class="fields">
+          {% for field in fields %}
+          <label>
+            <span>{{ field.label }}{% if field.hint %} <small>{{ field.hint }}</small>{% endif %}</span>
+            {% if field.kind == "choice" %}
+            <select name="{{ field.name }}">
+              {% for value, text in field.options.items() %}
+              <option value="{{ value }}" {{ "selected" if entered[field.name] == value }}>{{ text }}</option>
+              {% endfor %}
+            </select>
+            {% else %}
+            <input type="number" name="{{ field.name }}" value="{{ entered[field.name] }}" min="{{ field.min }}" max="{{ field.max }}" step="{{ field.step }}" required>
+            {% endif %}
+          </label>
+          {% endfor %}
+        </div>
+        <button>Estimate rent</button>
+      </form>
+
+      <section class="result" aria-live="polite">
+        {% if result %}
+        <h2>{{ result.headline }}</h2>
+        <p>{{ result.detail }}</p>
+        {% elif error %}
+        <h2>Please check the form</h2>
+        <p>{{ error }}</p>
+        {% else %}
+        <h2>Your result</h2>
+        <p>Fill in the form and press “Estimate rent”.</p>
+        {% endif %}
+        <p class="note">The listings are from 2022, so today's rents will be higher.</p>
+      </section>
+    </div>
+  </main>
+  <footer>© 2026 Shabbir Ezzuddin Malegaonwala</footer>
+</body>
+</html>
